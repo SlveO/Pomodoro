@@ -1,0 +1,19 @@
+{
+  "name": "pomodoro-standalone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Electron Pomodoro with Todo (categories) — frameless, draggable, fullscreen toggle.",
+  "main": "./src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --outDir dist",
+    "ebuild": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.1.3"
+  }
+}

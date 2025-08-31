@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>o1小番茄</title>
+  <link rel="stylesheet" href="./style.css" />
+  <div id="notify-popup" class="notify"></div>
+
+  <link rel="manifest" href="/public/manifest.json">
+  <link rel="icon" href="/public/tomato.png" type="image/png">
+</head>
+
+<body>
+
+  <!-- 弹窗容器 -->
+  <div id="popup" class="popup hidden">
+    <div class="popup-content">
+      <p id="popup-message">提醒消息</p>
+      <button id="popup-close">关闭</button>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- 左侧 narrow sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🍅</div>
+        <div class="appname">番茄+</div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="timer" title="计时">⏱</button>
+        <button class="nav-btn" data-view="todo" title="待办">🗒</button>
+        <button class="nav-btn" data-view="settings" title="设置">⚙️</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- 窗口按钮放在侧边栏底部（易于触达且不会干扰主内容） -->
+        <!-- <button id="min-btn" class="window-btn" title="最小化">─</button>
+        <button id="max-btn" class="window-btn" title="最大化">▢</button> -->
+        <button id="close-btn" class="window-btn danger" title="关闭">✕</button>
+      </div>
+    </aside>
+
+    <!-- 主体 -->
+    <main class="main">
+      <!-- 顶部信息（标题 + 简单meta） -->
+      <header class="topbar">
+        <div class="top-left">
+          <div class="title">专注计时</div>
+          <div class="small-meta">当前模式：<span id="mode-label">专注</span> · 完成轮次 <span id="rounds">0</span></div>
+        </div>
+      </header>
+
+      <!-- Timer view -->
+      <section id="view-timer" class="view active">
+        <div class="timer-area">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg id="ring" viewBox="0 0 120 120" width="320" height="320" role="img" aria-label="进度环">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#6d5dfc"/>
+                  <stop offset="1" stop-color="#00d4ff"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="60" cy="60" r="48" stroke-width="12" fill="none"/>
+              <circle class="ring-fg" cx="60" cy="60" r="48" stroke="url(#g1)" stroke-width="12" fill="none" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            </svg>
+
+            <div class="timer-inner">
+              <div id="time-display">25:00</div>
+              <div class="controls">
+                <button id="start">开始</button>
+                <button id="pause">暂停</button>
+                <button id="reset">重置</button>
+                <button id="fullscreen">全屏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modes-row">
+          <button class="mode-btn active" data-mode="work">专注</button>
+          <button class="mode-btn" data-mode="short">短休</button>
+          <button class="mode-btn" data-mode="long">长休</button>
+        </div>
+      </section>
+
+      <!-- Todo view -->
+      <section id="view-todo" class="view">
+        <div class="title">待办清单</div>
+        <div class="todo-controls">
+          <input id="todo-input" placeholder="输入任务并按 Enter 添加" />
+          <select id="category-select"></select>
+          <!-- 修改了按钮样式，使其与输入框风格一致 -->
+          <button id="add-cat-btn" class="primary">新增分类</button>
+
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <div class="todo-foot">
+          <div id="todo-stats">共 0 项 · 完成 0</div>
+          <div>
+            <button id="clear-done" class="secondary">清除完成</button>
+            <button id="export" class="primary">导出</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings view -->
+      <section id="view-settings" class="view">
+        <div class="title">设置</div>
+        <div class="form-grid">
+          <label>专注 (分钟)
+            <input id="set-work" type="number" min="1" value="25"/>
+          </label>
+          <label>短休 (分钟)
+            <input id="set-short" type="number" min="1" value="5"/>
+          </label>
+          <label>长休 (分钟)
+            <input id="set-long" type="number" min="1" value="15"/>
+          </label>
+          <label>每几轮进长休
+            <input id="set-long-gap" type="number" min="1" value="4"/>
+          </label>
+          <!-- <label>提醒方式（网页版无法使用，请忽略）
+            <select id="set-remind-type">
+              <option value="overlay">应用内弹窗</option>
+              <option value="window">置顶窗口</option>
+            </select>
+          </label> -->
+        </div>
+        <div class="settings-actions">
+          <button id="save-settings" class="primary">保存</button>
+          <button id="reset-settings" class="secondary">重置默认</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2>⏱ 时间到啦！</h2>
+      <p id="overlay-msg">请切换模式继续~</p>
+      <button id="overlay-close">知道了</button>
+    </div>
+  </div> -->
+
+  <!-- 单一入口：确保路径正确（与文件同目录） -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
